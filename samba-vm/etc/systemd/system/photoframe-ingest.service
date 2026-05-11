@@ -1,0 +1,6 @@
+[Unit]
+Description=Process uploaded photoframe images
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/photoframe-ingest

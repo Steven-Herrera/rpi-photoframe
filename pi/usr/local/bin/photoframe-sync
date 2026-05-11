@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REMOTE_DIR="/mnt/rpi-photos-managed/"
+LOCAL_DIR="/var/lib/photoframe/photos/"
+
+if ! mountpoint -q /mnt/rpi-photos-managed; then
+    exit 0
+fi
+
+mkdir -p "$LOCAL_DIR"
+
+rsync -rt --delete \
+    --include='*.jpg' \
+    --include='*.jpeg' \
+    --exclude='*' \
+    "$REMOTE_DIR" "$LOCAL_DIR"

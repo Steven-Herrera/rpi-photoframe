@@ -1,0 +1,24 @@
+# Full disk images and compressed backup archives
+*.img
+*.img.*
+*.iso
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# Secrets
+smb-credentials
+*.key
+*.pem
+*.p12
+*.pfx
+*.env
+.env
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

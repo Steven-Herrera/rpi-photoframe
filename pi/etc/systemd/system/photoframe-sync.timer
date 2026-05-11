@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync photoframe photos every minute
+
+[Timer]
+OnBootSec=45
+OnUnitActiveSec=60
+Unit=photoframe-sync.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,3 @@
+PHOTO_DIR="/var/lib/photoframe/photos"
+INTERVAL_SECONDS=30
+FRAMEBUFFER="/dev/fb0"

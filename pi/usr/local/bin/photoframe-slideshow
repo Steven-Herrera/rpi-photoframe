@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source /etc/photoframe/slideshow.conf
+
+cleanup() {
+    pkill -x fbi >/dev/null 2>&1 || true
+}
+
+trap cleanup EXIT INT TERM
+
+while true; do
+    mapfile -t photos < <(find "$PHOTO_DIR" -maxdepth 1 -type f -name '*.jpg' | sort)
+
+    if [ "${#photos[@]}" -eq 0 ]; then
+        cleanup
+        sleep "$INTERVAL_SECONDS"
+        continue
+    fi
+
+    for photo in "${photos[@]}"; do
+        if [ ! -f "$photo" ]; then
+            continue
+        fi
+
+        cleanup
+        fbi -T 1 -d "$FRAMEBUFFER" --noverbose -a "$photo" >/dev/null 2>&1 &
+        sleep "$INTERVAL_SECONDS"
+    done
+done

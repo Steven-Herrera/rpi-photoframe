@@ -1,0 +1,10 @@
+[Unit]
+Description=Run photoframe image ingestion every minute
+
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=60
+Unit=photoframe-ingest.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,30 @@
+// Public-safe example Tailscale policy for the photoframe project.
+// Replace users/groups as appropriate for your tailnet.
+{
+  "tagOwners": {
+    "tag:photoframe-server": ["autogroup:admin"],
+    "tag:photoframe-client": ["autogroup:admin"]
+  },
+
+  "grants": [
+    {
+      "src": ["autogroup:admin", "tag:photoframe-client"],
+      "dst": ["tag:photoframe-server"],
+      "ip": ["tcp:445"]
+    },
+    {
+      "src": ["autogroup:admin"],
+      "dst": ["tag:photoframe-server", "tag:photoframe-client"],
+      "ip": ["tcp:22"]
+    }
+  ],
+
+  "ssh": [
+    {
+      "action": "check",
+      "src": ["autogroup:member"],
+      "dst": ["autogroup:self"],
+      "users": ["autogroup:nonroot", "root"]
+    }
+  ]
+}

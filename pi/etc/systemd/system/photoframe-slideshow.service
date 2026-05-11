@@ -1,0 +1,17 @@
+[Unit]
+Description=Raspberry Pi photoframe slideshow
+After=multi-user.target photoframe-sync.service
+Wants=photoframe-sync.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/photoframe-slideshow
+Restart=always
+RestartSec=5
+KillMode=control-group
+ExecStopPost=/usr/bin/pkill -f fbi
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

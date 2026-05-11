@@ -1,0 +1,8 @@
+[Unit]
+Description=Sync photoframe photos from Samba to local cache
+After=mnt-rpi\x2dphotos\x2dmanaged.mount
+Requires=mnt-rpi\x2dphotos\x2dmanaged.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/photoframe-sync

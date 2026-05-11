@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+INCOMING_DIR="/srv/rpi-photos/incoming"
+MANAGED_DIR="/srv/rpi-photos/managed"
+REJECTED_DIR="/srv/rpi-photos/rejected"
+
+mkdir -p "$INCOMING_DIR" "$MANAGED_DIR" "$REJECTED_DIR"
+
+find "$INCOMING_DIR" -maxdepth 1 -type f ! -name '.*' | sort | while read -r file; do
+    base="$(basename "$file")"
+
+    case "$base" in
+        *.tmp|*.part|*.crdownload|~\$*)
+            continue
+            ;;
+    esac
+
+    mime="$(file --brief --mime-type "$file" || true)"
+
+    case "$mime" in
+        image/jpeg|image/png|image/webp|image/gif|image/bmp|image/tiff)
+            ;;
+        *)
+            mv "$file" "$REJECTED_DIR/$base"
+            continue
+            ;;
+    esac
+
+    timestamp="$(date +%Y%m%d-%H%M%S)"
+    safe_name="$(echo "$base" | tr ' ' '_' | tr -cd 'A-Za-z0-9._-')"
+    output="$MANAGED_DIR/${timestamp}_${safe_name%.*}.jpg"
+
+    convert "$file" \
+        -auto-orient \
+        -resize 800x480^ \
+        -gravity center \
+        -extent 800x480 \
+        -strip \
+        "$output"
+
+    chown root:photoframe "$output"
+    chmod 0664 "$output"
+
+    rm -f "$file"
+
+    sleep 1
+done
