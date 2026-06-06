@@ -22,3 +22,4 @@ smb-credentials
 Thumbs.db
 .vscode/
 .idea/
+tailscale/

@@ -8,9 +8,9 @@ It provides three SMB shares:
 
 | Share | Path | Purpose | Access |
 |---|---|---|---|
-| `rpi-photos` | `/srv/rpi-photos/incoming` | Windows upload inbox | `tzilacatzin` read/write |
+| `rpi-photos` | `/srv/rpi-photos/incoming` | Windows upload inbox | `proxmox-node-a` read/write |
 | `rpi-photos-managed` | `/srv/rpi-photos/managed` | Processed images for Pi | `photoframe-pi` read-only |
-| `rpi-photos-admin` | `/srv/rpi-photos/managed` | Admin deletion of processed images | `tzilacatzin` read/write |
+| `rpi-photos-admin` | `/srv/rpi-photos/managed` | Admin deletion of processed images | `primary-laptop` read/write |
 
 ## Required packages
 
@@ -41,9 +41,9 @@ sudo groupadd photoframe
 Create the Windows Samba user:
 
 ```bash
-sudo useradd -M -s /usr/sbin/nologin -G photoframe tzilacatzin
-sudo smbpasswd -a tzilacatzin
-sudo smbpasswd -e tzilacatzin
+sudo useradd -M -s /usr/sbin/nologin -G photoframe primary-laptop
+sudo smbpasswd -a primary-laptop
+sudo smbpasswd -e primary-laptop
 ```
 
 Create the Pi Samba user:
@@ -195,6 +195,6 @@ Expected clients:
 
 ```text
 photoframe-pi from 100.x.x.x with AES-128-GCM
-tzilacatzin from 100.x.x.x with AES-128-GCM
+primary-laptop from 100.x.x.x with AES-128-GCM
 ```
 

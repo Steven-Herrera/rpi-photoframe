@@ -1,6 +1,6 @@
 quorum OK
-master quetzalcoatl (active, Sun May 10 15:29:43 2026)
-lrm pikachu (idle, Sun May 10 15:29:46 2026)
-lrm quetzalcoatl (active, Sun May 10 15:29:45 2026)
-lrm xochiquetzal (active, Sun May 10 15:29:40 2026)
-service vm:500 (quetzalcoatl, started)
+master proxmox-node-a (active, Sun May 10 15:29:43 2026)
+lrm proxmox-node-c (idle, Sun May 10 15:29:46 2026)
+lrm proxmox-node-a (active, Sun May 10 15:29:45 2026)
+lrm proxmox-node-b (active, Sun May 10 15:29:40 2026)
+service vm:500 (proxmox-node-a, started)

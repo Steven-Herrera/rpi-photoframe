@@ -481,13 +481,13 @@ If other files were changed, restore those files from the same backup directory 
 From Windows PowerShell on `tzilacatzin`, copy a new slideshow script to the Pi:
 
 ```powershell
-scp .\pi\usr\local\bin\photoframe-slideshow steven@100.98.159.83:/tmp/photoframe-slideshow.new
+scp .\pi\usr\local\bin\photoframe-slideshow <username>@<tailscale-ip>:/tmp/photoframe-slideshow.new
 ```
 
 Then SSH into the Pi:
 
 ```powershell
-ssh steven@100.98.159.83
+ssh <username>@<tailscale-ip>
 ```
 
 Run the local deployment workflow from the previous section.

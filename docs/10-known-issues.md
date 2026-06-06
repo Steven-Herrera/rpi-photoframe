@@ -76,7 +76,7 @@ Fix: the final script kills old `fbi`, starts one new background `fbi`, sleeps f
 After UFW hardening, SSH to the LAN IP fails by design. Use Tailscale:
 
 ```bash
-ssh steven@100.83.250.28
+ssh <username>@<tailscale-ip>
 ```
 
 ## Pi may connect through LAN if hostname resolves locally

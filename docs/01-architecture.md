@@ -5,7 +5,7 @@
 ```text
 +-------------------------+
 | Windows laptop          |
-| tzilacatzin             |
+|                         |
 |                         |
 | Uploads photos via SMB  |
 +-----------+-------------+
@@ -118,14 +118,14 @@ The Samba VM uses UFW and allows incoming SSH and SMB only on `tailscale0`.
 
 | Account | Use | Permission |
 |---|---|---|
-| `tzilacatzin` | Windows upload/admin | Read/write |
+| `primary-laptop` | Windows upload/admin | Read/write |
 | `photoframe-pi` | Raspberry Pi sync | Read-only |
 
 ## HA architecture
 
 The Samba VM runs as Proxmox VM `500`.
 
-- Initial host: `quetzalcoatl`.
+- Initial host: `proxmox-node-a`.
 - HA resource: `vm:500`.
 - Storage: local ZFS storage `local-zfs` backed by `rpool/data`.
 - Replication interval: every 5 minutes.

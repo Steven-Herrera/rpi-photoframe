@@ -49,7 +49,7 @@ Do not use the read-only share for deletion.
 Use the Samba username:
 
 ```text
-tzilacatzin
+primary-laptop
 ```
 
 Do not use the Ubuntu VM login username unless that user was explicitly created as a Samba user and authorized in `smb.conf`.
@@ -71,13 +71,13 @@ or:
 Username:
 
 ```text
-tzilacatzin
+primary-laptop
 ```
 
 Password:
 
 ```text
-<SAMBA_PASSWORD_FOR_TZILACATZIN>
+<SAMBA_PASSWORD_FOR_primary-laptop>
 ```
 
 ## Stale SMB session recovery

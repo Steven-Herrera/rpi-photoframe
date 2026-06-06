@@ -19,9 +19,9 @@
 | Name | Role |
 |---|---|
 | teteoh | Datacenter |
-| quetzalcoatl | Initial VM host and current host after final test |
-| xochiquetzal | Replication target / migration target |
-| pikachu | Replication target |
+| proxmox-node-a | Initial VM host and current host after final test |
+| proxmox-node-b | Replication target / migration target |
+| proxmox-node-c | Replication target |
 
 ## Storage
 

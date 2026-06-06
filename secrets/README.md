@@ -11,7 +11,7 @@ The following values are required to operate or rebuild the system, but they mus
 Windows upload/admin account:
 
 ```text
-username: tzilacatzin
+username: primary-laptop
 password: <SAMBA_PASSWORD_FOR_TZILACATZIN>
 ```
 

@@ -11,15 +11,15 @@ The goal is for the Samba VM to run on one Proxmox node and be restartable on an
 Datacenter name:
 
 ```text
-teteoh
+<datacenter-name>
 ```
 
 Nodes:
 
 ```text
-xochiquetzal
-quetzalcoatl
-pikachu
+proxmox-node-a
+proxmox-node-b
+proxmox-node-c
 ```
 
 ## VM
@@ -139,7 +139,7 @@ Node hosting VM 500
 -> Target node
 ```
 
-The migration was tested between `quetzalcoatl` and `xochiquetzal`.
+The migration was tested between `proxmox-node-a` and `proxmox-node-b`.
 
 Expected behavior:
 
@@ -151,12 +151,12 @@ Expected behavior:
 
 ## Verified migration result
 
-After migration back to `quetzalcoatl`, representative healthy output was:
+After migration back to `proxmox-node-a`, representative healthy output was:
 
 ```text
-service vm:500 (quetzalcoatl, started)
-500-0 -> local/xochiquetzal OK
-500-1 -> local/pikachu OK
+service vm:500 (proxmox-node-a, started)
+500-0 -> local/proxmox-node-b OK
+500-1 -> local/proxmox-node-c OK
 FailCount 0
 ```
 

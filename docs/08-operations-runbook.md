@@ -197,7 +197,7 @@ pvesr status
 This is expected after UFW hardening. Use the Tailscale IP:
 
 ```bash
-ssh steven@100.83.250.28
+ssh <username>@<tailscale-ip>
 ```
 
 LAN SSH is blocked by UFW because SSH is allowed only on `tailscale0`.
